@@ -8,8 +8,8 @@ const LIGHT_PALETTE = [
   { fill: '#b91c1c', glow: 'rgba(185, 28, 28, 0.75)' },
 ];
 
-const LIGHT_WAVE = 7;
-const lightY = (t) => 13 + Math.sin(t * Math.PI * LIGHT_WAVE) * 7.5;
+const LIGHT_WAVE = 3;
+const lightY = (t) => 10 + (1 - Math.cos(t * Math.PI * LIGHT_WAVE * 2)) * 6.5;
 
 const FLAKE_PATHS = [
   'M12 1.6v20.8M1.6 12h20.8M4.2 4.2l15.6 15.6M19.8 4.2 4.2 19.8M12 4.2l1.5 2.6H10.5L12 4.2zm0 15.6-1.5-2.6h3L12 19.8zM4.2 12l2.6-1.5v3L4.2 12zm15.6 0-2.6 1.5v-3l2.6 1.5z',
@@ -127,8 +127,9 @@ export const ChristmasLights = ({ className = '', count = 22 }) => {
   return (
     <div className={`christmas-lights-wire ${className}`} aria-hidden="true">
       <svg className="pointer-events-none absolute inset-0 h-full w-full" preserveAspectRatio="none" viewBox="0 0 1200 36" fill="none">
-        <path d={wirePath} stroke="rgba(212, 175, 55, 0.28)" strokeWidth="1.4" />
-        <path d={wirePath} stroke="rgba(255, 255, 255, 0.12)" strokeWidth="0.6" />
+        <path d={wirePath} stroke="rgba(10, 12, 14, 0.8)" strokeWidth="2.6" />
+        <path d={wirePath} stroke="rgba(212, 175, 55, 0.42)" strokeWidth="1.1" />
+        <path d={wirePath} stroke="rgba(255, 244, 212, 0.2)" strokeWidth="0.45" />
       </svg>
       {bulbs.map((bulb) => (
         <span
@@ -140,8 +141,8 @@ export const ChristmasLights = ({ className = '', count = 22 }) => {
           <span
             className={`christmas-bulb ${bulb.anim}`}
             style={{
-              background: `radial-gradient(circle at 35% 30%, #fff 0%, ${bulb.color.fill} 42%, ${bulb.color.fill} 100%)`,
-              boxShadow: `0 0 8px ${bulb.color.glow}, 0 0 16px ${bulb.color.glow}`,
+              background: `radial-gradient(ellipse at 34% 24%, rgba(255,255,255,0.98) 0%, ${bulb.color.fill} 32%, ${bulb.color.fill} 72%, rgba(20,12,10,0.62) 100%)`,
+              boxShadow: `0 0 5px ${bulb.color.glow}, 0 0 13px ${bulb.color.glow}`,
               animationDelay: bulb.delay,
             }}
           />
