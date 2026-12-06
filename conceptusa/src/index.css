@@ -188,6 +188,21 @@
     user-select: none;
   }
 
+  .christmas-lights-wire::before {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 4% 32% at 10% 46%, rgba(255, 207, 135, 0.24), transparent 100%),
+      radial-gradient(ellipse 4% 32% at 30% 46%, rgba(225, 75, 58, 0.14), transparent 100%),
+      radial-gradient(ellipse 4% 32% at 50% 46%, rgba(255, 207, 135, 0.2), transparent 100%),
+      radial-gradient(ellipse 4% 32% at 70% 46%, rgba(225, 75, 58, 0.14), transparent 100%),
+      radial-gradient(ellipse 4% 32% at 90% 46%, rgba(255, 207, 135, 0.24), transparent 100%);
+    content: '';
+    filter: blur(10px);
+    opacity: 0.65;
+    pointer-events: none;
+  }
+
   .christmas-bulb-wrap {
     position: absolute;
     display: flex;
