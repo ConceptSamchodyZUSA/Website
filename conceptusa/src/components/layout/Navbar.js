@@ -39,7 +39,7 @@ const Navbar = ({ isScrolled, isMenuOpen, setIsMenuOpen, scrollToSection }) => {
               {/* Contact button */}
               <button
                 onClick={() => scrollToSection('contact')}
-                className="neon-cta relative rounded-full border border-concept-red/70 bg-concept-red px-5 py-2.5 font-semibold text-white transition-colors duration-300 hover:bg-red-700"
+                className="neon-cta relative rounded-full border border-concept-red/70 bg-concept-red px-5 py-2.5 font-semibold text-white transition-colors duration-300 hover:bg-concept-red-dark"
               >
                 <span className="flex items-center gap-2">
                   <Phone size={16} />

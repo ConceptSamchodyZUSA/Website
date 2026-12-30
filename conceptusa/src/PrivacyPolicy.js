@@ -4,7 +4,7 @@ import { Shield, Cookie, Lock, Eye, FileText, Mail } from 'lucide-react';
 
 const PrivacyPolicy = () => {
   return (
-    <div className="min-h-screen bg-gray-900 text-white">
+    <div className="new-year-site min-h-screen bg-gray-900 text-white">
       <Helmet>
         <title>Polityka Prywatności | CONCEPT - Samochody z USA</title>
         <meta name="description" content="Polityka prywatności i ochrony danych osobowych ConceptUSA. RODO, cookies, bezpieczeństwo danych." />
@@ -12,7 +12,7 @@ const PrivacyPolicy = () => {
       </Helmet>
 
       {/* Header */}
-      <div className="bg-gradient-to-r from-red-600 to-blue-600 py-16">
+      <div className="bg-gradient-to-r from-concept-red-dark to-concept-red py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-4 mb-4">
             <Shield size={48} className="text-white" />
@@ -201,7 +201,7 @@ const PrivacyPolicy = () => {
               </ul>
               <button
                 onClick={() => window.openCookieSettings && window.openCookieSettings()}
-                className="mt-4 bg-orange-600 hover:bg-orange-700 px-6 py-2 rounded-lg font-semibold transition"
+                className="mt-4 bg-concept-red hover:bg-concept-red-dark px-6 py-2 rounded-lg font-semibold transition"
               >
                 Otwórz ustawienia cookies
               </button>
@@ -268,7 +268,7 @@ const PrivacyPolicy = () => {
             <h2 className="text-3xl font-bold">Kontakt w sprawie danych osobowych</h2>
           </div>
 
-          <div className="bg-gradient-to-br from-red-900/30 to-blue-900/30 rounded-lg p-6 border border-red-700">
+          <div className="bg-gradient-to-br from-concept-red-dark/30 to-concept-red/10 rounded-lg p-6 border border-concept-red/40">
             <p className="text-gray-300 mb-4">
               W sprawach związanych z ochroną danych osobowych oraz realizacją swoich praw, skontaktuj się z nami:
             </p>
@@ -341,7 +341,7 @@ const PrivacyPolicy = () => {
         <div className="text-center">
           <a
             href="/"
-            className="inline-block bg-gradient-to-r from-red-600 to-blue-600 hover:from-red-700 hover:to-blue-700
+            className="inline-block bg-gradient-to-r from-concept-red-dark to-concept-red hover:from-concept-red to-concept-red-light
                      px-8 py-3 rounded-lg font-semibold transition transform hover:scale-105"
           >
             Wróć do strony głównej

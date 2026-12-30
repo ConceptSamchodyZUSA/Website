@@ -88,7 +88,7 @@ const Footer = () => {
             <span aria-hidden="true">✦</span>
           </p>
           <p className="text-slate-600 text-xs font-light tracking-wide order-first md:order-last">
-            built by <a href="https://github.com/Kobeep" target="_blank" rel="noopener noreferrer" className="text-concept-blue hover:text-blue-400 font-medium ml-1">Kobeep</a> (Jakub Pospieszny)
+            built by <a href="https://github.com/Kobeep" target="_blank" rel="noopener noreferrer" className="text-concept-blue hover:text-concept-blue-light font-medium ml-1">Kobeep</a> (Jakub Pospieszny)
           </p>
         </div>
       </div>

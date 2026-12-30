@@ -9,14 +9,14 @@ module.exports = {
       colors: {
         concept: {
           red: {
-            DEFAULT: '#f97316',
-            light: '#fb923c',
-            dark: '#c2410c',
+            DEFAULT: '#386b4b',
+            light: '#4e8962',
+            dark: '#264c36',
           },
           blue: {
-            DEFAULT: '#8b5cf6',
-            light: '#a78bfa',
-            dark: '#6d28d9',
+            DEFAULT: '#d2b56e',
+            light: '#edd48f',
+            dark: '#a48a4f',
           },
           dark: '#0b0d10',
           gray: '#171a1f',

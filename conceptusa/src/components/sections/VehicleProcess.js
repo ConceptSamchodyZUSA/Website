@@ -25,12 +25,12 @@ const VehicleProcess = ({ isVisible }) => {
           <button
             onClick={() => setProcessType('ready')}
             className={`relative px-10 py-5 rounded-2xl font-bold tracking-widest text-sm transition-all duration-500 overflow-hidden group ${processType === 'ready'
-              ? 'bg-gradient-to-br from-concept-red/25 to-red-950/30 text-white shadow-[0_0_40px_rgba(220,38,38,0.25)]'
+              ? 'bg-gradient-to-br from-concept-red/40 to-concept-red-dark/60 text-white shadow-[0_0_40px_rgba(56,107,75,0.28)]'
               : 'glass border border-white/5 text-slate-400 hover:text-white hover:bg-white/10'
               }`}
           >
             {processType === 'ready' && (
-              <div className="absolute inset-0 border-2 border-transparent rounded-2xl [background:linear-gradient(theme(colors.red.400),theme(colors.red.700))_border-box] [mask:linear-gradient(#fff_0_0)_padding-box,linear-gradient(#fff_0_0)] mask-composite-exclude opacity-70 animate-pulse-slow"></div>
+              <div className="absolute inset-0 border-2 border-transparent rounded-2xl [background:linear-gradient(theme(colors.concept.red.light),theme(colors.concept.red.dark))_border-box] [mask:linear-gradient(#fff_0_0)_padding-box,linear-gradient(#fff_0_0)] mask-composite-exclude opacity-70 animate-pulse-slow"></div>
             )}
             <span className="relative z-10 flex items-center justify-center">
               <span className="mr-3 text-xl group-hover:scale-110 transition-transform">🚗</span> AUTO NA GOTOWO
@@ -39,12 +39,12 @@ const VehicleProcess = ({ isVisible }) => {
           <button
             onClick={() => setProcessType('custom')}
             className={`relative px-10 py-5 rounded-2xl font-bold tracking-widest text-sm transition-all duration-500 overflow-hidden group ${processType === 'custom'
-              ? 'bg-gradient-to-br from-concept-blue/40 to-blue-900/20 text-white shadow-[0_0_40px_rgba(59,130,246,0.3)]'
+              ? 'bg-gradient-to-br from-concept-blue/35 to-concept-blue-dark/20 text-white shadow-[0_0_40px_rgba(210,181,110,0.24)]'
               : 'glass border border-white/5 text-slate-400 hover:text-white hover:bg-white/10'
               }`}
           >
             {processType === 'custom' && (
-              <div className="absolute inset-0 border-2 border-transparent rounded-2xl [background:linear-gradient(theme(colors.blue.400),theme(colors.blue.600))_border-box] [mask:linear-gradient(#fff_0_0)_padding-box,linear-gradient(#fff_0_0)] mask-composite-exclude opacity-70 animate-pulse-slow"></div>
+              <div className="absolute inset-0 border-2 border-transparent rounded-2xl [background:linear-gradient(theme(colors.concept.blue.light),theme(colors.concept.blue.dark))_border-box] [mask:linear-gradient(#fff_0_0)_padding-box,linear-gradient(#fff_0_0)] mask-composite-exclude opacity-70 animate-pulse-slow"></div>
             )}
             <span className="relative z-10 flex items-center justify-center">
               <span className="mr-3 text-xl group-hover:scale-110 transition-transform">🎯</span> AUTO POD DOM
@@ -66,7 +66,7 @@ const VehicleProcess = ({ isVisible }) => {
               <div key={idx} className="relative group">
                 <div className="glass-panel p-6 rounded-2xl text-center hover:bg-concept-red/5 border hover:border-concept-red/30 transition-all duration-300 hover:-translate-y-2 h-full flex flex-col justify-center">
                   <div className="text-3xl mb-4 group-hover:scale-110 transition-transform duration-300">{step.icon}</div>
-                  <div className="text-xs font-bold font-sans text-red-400/80 mb-2 tracking-widest">{step.num}</div>
+                  <div className="text-xs font-bold font-sans text-concept-red-light/80 mb-2 tracking-widest">{step.num}</div>
                   <h3 className="text-sm font-bold text-white mb-2">{step.title}</h3>
                   <p className="text-xs text-slate-400 font-light">{step.desc}</p>
                 </div>
@@ -113,7 +113,7 @@ const VehicleProcess = ({ isVisible }) => {
           }`}>
           {processType === 'ready' ? (
             <p className="text-lg md:text-xl text-slate-300 font-light leading-relaxed">
-              <span className="text-red-300 font-semibold tracking-wide mr-2 uppercase text-sm">Pełna obsługa</span>
+              <span className="text-concept-red-light font-semibold tracking-wide mr-2 uppercase text-sm">Pełna obsługa</span>
               <br className="md:hidden" />
               Wszystko robimy my - od zakupu w USA, przez naprawę i rejestrację. Auto gotowe do jazdy od pierwszego dnia!
             </p>

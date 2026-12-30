@@ -5,7 +5,7 @@ import { ArrowLeft, FileText, Car, Shield, AlertCircle, Scale } from 'lucide-rea
 
 const TermsOfService = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-slate-900 to-gray-900 text-white">
+    <div className="new-year-site min-h-screen bg-gradient-to-br from-gray-900 via-slate-900 to-gray-900 text-white">
       <Helmet>
         <title>Regulamin | CONCEPT - Samochody z USA</title>
         <meta name="description" content="Regulamin świadczenia usług importu samochodów z USA. Warunki współpracy, gwarancje, obowiązki stron." />
@@ -13,7 +13,7 @@ const TermsOfService = () => {
       </Helmet>
 
       {/* Header */}
-      <div className="bg-gradient-to-r from-red-900 to-blue-900 py-20">
+      <div className="bg-gradient-to-r from-concept-red-dark to-concept-red py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
             to="/"
@@ -244,7 +244,7 @@ const TermsOfService = () => {
                 <li>Odbioru pojazdu (w przypadku umowy sprzedaży)</li>
               </ul>
               <p className="mt-4 bg-red-900/30 p-3 rounded border border-red-700">
-                <strong className="text-red-400">⚠️ Ograniczenia:</strong> Prawo odstąpienia nie przysługuje gdy:
+                <strong className="text-yellow-400">⚠️ Ograniczenia:</strong> Prawo odstąpienia nie przysługuje gdy:
                 pojazd został już zakupiony w USA na zlecenie Klienta, rozpoczęto transport lub wykonano
                 usługę w pełni za wyraźną zgodą Konsumenta.
               </p>

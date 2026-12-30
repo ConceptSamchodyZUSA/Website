@@ -122,7 +122,7 @@ const About = ({ isVisible }) => {
             <div className="flex flex-col">
               <div
                 className={`flex flex-col items-center justify-center p-8 rounded-2xl cursor-pointer transition-all duration-300 border backdrop-blur-md ${expandedCard === 0
-                  ? 'bg-concept-red/20 border-concept-red/50 shadow-[0_0_30px_rgba(220,38,38,0.2)] -translate-y-2'
+                  ? 'bg-concept-red/20 border-concept-red/50 shadow-[0_0_30px_rgba(56,107,75,0.24)] -translate-y-2'
                   : 'glass border-white/5 hover:bg-white/10 hover:-translate-y-1'
                   }`}
                 onClick={() => toggleCard(0)}

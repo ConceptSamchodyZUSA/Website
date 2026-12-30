@@ -17,7 +17,7 @@ const Contact = ({ isVisible }) => {
           {/* Phone - Primary */}
           <a
             href="tel:+48691795116"
-            className="group relative overflow-hidden glass p-8 rounded-3xl text-center hover:-translate-y-2 transition-all duration-300 border-concept-red/30 hover:border-concept-red hover:shadow-[0_0_30px_rgba(220,38,38,0.2)]"
+            className="group relative overflow-hidden glass p-8 rounded-3xl text-center hover:-translate-y-2 transition-all duration-300 border-concept-red/30 hover:border-concept-red hover:shadow-[0_0_30px_rgba(56,107,75,0.24)]"
           >
             <div className="absolute inset-0 bg-gradient-to-br from-concept-red/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
             <div className="w-20 h-20 mx-auto mb-6 bg-concept-red/10 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 border border-concept-red/20 text-concept-red">
@@ -31,7 +31,7 @@ const Contact = ({ isVisible }) => {
           {/* Email */}
           <a
             href="mailto:conceptusacars@gmail.com"
-            className="group relative overflow-hidden glass p-8 rounded-3xl text-center hover:-translate-y-2 transition-all duration-300 border-concept-blue/30 hover:border-concept-blue hover:shadow-[0_0_30px_rgba(59,130,246,0.2)]"
+            className="group relative overflow-hidden glass p-8 rounded-3xl text-center hover:-translate-y-2 transition-all duration-300 border-concept-blue/30 hover:border-concept-blue hover:shadow-[0_0_30px_rgba(210,181,110,0.22)]"
           >
             <div className="absolute inset-0 bg-gradient-to-br from-concept-blue/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
             <div className="w-20 h-20 mx-auto mb-6 bg-concept-blue/10 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 border border-concept-blue/20 text-concept-blue">
@@ -86,7 +86,7 @@ const Contact = ({ isVisible }) => {
               href="https://maps.app.goo.gl/Cjt7ecape4DMaosh8"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 md:mt-0 inline-flex items-center gap-3 bg-white/5 hover:bg-concept-red border border-white/10 hover:border-concept-red text-white font-medium tracking-wide px-6 py-3.5 rounded-xl transition-all duration-300 group hover:shadow-[0_0_20px_rgba(220,38,38,0.4)]"
+              className="mt-6 md:mt-0 inline-flex items-center gap-3 bg-white/5 hover:bg-concept-red border border-white/10 hover:border-concept-red text-white font-medium tracking-wide px-6 py-3.5 rounded-xl transition-all duration-300 group hover:shadow-[0_0_20px_rgba(56,107,75,0.4)]"
             >
               <span>Otwórz w Google Maps</span>
               <ChevronRight size={20} className="group-hover:translate-x-1 transition-transform" />

@@ -173,7 +173,7 @@ const CookieConsentBanner = () => {
                 <button
                   type="button"
                   onClick={acceptAll}
-                  className="min-h-12 rounded-xl bg-concept-red px-5 py-3 text-sm font-semibold text-white transition hover:bg-red-700"
+                  className="min-h-12 rounded-xl bg-concept-red px-5 py-3 text-sm font-semibold text-white transition hover:bg-concept-red-dark"
                 >
                   Akceptuj wszystkie
                 </button>
@@ -254,11 +254,11 @@ const CookieConsentBanner = () => {
                         className="sr-only peer"
                       />
                       <div className="w-11 h-6 bg-gray-700 peer-focus:outline-none peer-focus:ring-4
-                                    peer-focus:ring-blue-800 rounded-full peer
+                                    peer-focus:ring-concept-red-dark rounded-full peer
                                     peer-checked:after:translate-x-full peer-checked:after:border-white
                                     after:content-[''] after:absolute after:top-[2px] after:left-[2px]
                                     after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all
-                                    peer-checked:bg-blue-600"></div>
+                                    peer-checked:bg-concept-red"></div>
                     </label>
                   </div>
                   <p className="text-xs text-gray-500 ml-9">
@@ -270,7 +270,7 @@ const CookieConsentBanner = () => {
                 <div className="bg-gray-800 rounded-lg p-5 border border-gray-700">
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex items-center gap-3">
-                      <Cookie size={24} className="text-orange-500 flex-shrink-0" />
+                      <Cookie size={24} className="text-concept-blue flex-shrink-0" />
                       <div>
                         <h4 className="font-bold text-lg">Pliki marketingowe</h4>
                         <p className="text-sm text-gray-400 mt-1">
@@ -286,11 +286,11 @@ const CookieConsentBanner = () => {
                         className="sr-only peer"
                       />
                       <div className="w-11 h-6 bg-gray-700 peer-focus:outline-none peer-focus:ring-4
-                                    peer-focus:ring-orange-800 rounded-full peer
+                                    peer-focus:ring-concept-blue-dark rounded-full peer
                                     peer-checked:after:translate-x-full peer-checked:after:border-white
                                     after:content-[''] after:absolute after:top-[2px] after:left-[2px]
                                     after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all
-                                    peer-checked:bg-orange-600"></div>
+                                    peer-checked:bg-concept-blue"></div>
                     </label>
                   </div>
                   <p className="text-xs text-gray-500 ml-9">
@@ -302,7 +302,7 @@ const CookieConsentBanner = () => {
                 <div className="bg-gray-800 rounded-lg p-5 border border-gray-700">
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex items-center gap-3">
-                      <Settings size={24} className="text-purple-500 flex-shrink-0" />
+                      <Settings size={24} className="text-concept-red-light flex-shrink-0" />
                       <div>
                         <h4 className="font-bold text-lg">Pliki funkcjonalne</h4>
                         <p className="text-sm text-gray-400 mt-1">
@@ -318,11 +318,11 @@ const CookieConsentBanner = () => {
                         className="sr-only peer"
                       />
                       <div className="w-11 h-6 bg-gray-700 peer-focus:outline-none peer-focus:ring-4
-                                    peer-focus:ring-purple-800 rounded-full peer
+                                    peer-focus:ring-concept-red-dark rounded-full peer
                                     peer-checked:after:translate-x-full peer-checked:after:border-white
                                     after:content-[''] after:absolute after:top-[2px] after:left-[2px]
                                     after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all
-                                    peer-checked:bg-purple-600"></div>
+                                    peer-checked:bg-concept-red"></div>
                     </label>
                   </div>
                   <p className="text-xs text-gray-500 ml-9">
@@ -335,7 +335,7 @@ const CookieConsentBanner = () => {
               <div className="bg-blue-900/30 border border-blue-700 rounded-lg p-4 mb-6">
                 <p className="text-sm text-gray-300">
                   📋 Aby dowiedzieć się więcej o tym, jak wykorzystujemy pliki cookie i przetwarzamy Twoje dane,
-                  przeczytaj naszą <a href="/privacy-policy" className="text-blue-400 hover:text-blue-300 underline font-semibold">Politykę Prywatności</a>.
+                  przeczytaj naszą <a href="/privacy-policy" className="text-concept-blue hover:text-concept-blue-light underline font-semibold">Politykę Prywatności</a>.
                 </p>
               </div>
 
@@ -350,7 +350,7 @@ const CookieConsentBanner = () => {
                 </button>
                 <button
                   onClick={acceptAll}
-                  className="flex-1 bg-red-600 hover:bg-red-700 px-6 py-3 rounded-lg font-semibold transition"
+                  className="flex-1 bg-concept-red hover:bg-concept-red-dark px-6 py-3 rounded-lg font-semibold transition"
                 >
                   Akceptuj wszystkie
                 </button>

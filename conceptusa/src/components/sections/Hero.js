@@ -1,10 +1,12 @@
 import React from 'react';
 import { ArrowRight, ChevronDown, ShieldCheck, Sparkles } from 'lucide-react';
 import { useCountUp } from '../../hooks/useAnimations';
+import { NewYearCountdown, NewYearFireworks } from '../ui/NewYearDecor';
 
 const backgroundImageFallback = '/background.jpg';
 
 const Hero = ({ isVisible, scrollToSection }) => {
+  const currentYear = new Date().getFullYear();
   const { ref: carsCountRef, count: carsCount } = useCountUp(2000, 2200);
   const { ref: safetyCountRef, count: safetyCount } = useCountUp(100, 1800);
 
@@ -39,6 +41,7 @@ const Hero = ({ isVisible, scrollToSection }) => {
 
   return (
     <section id="home" className={`hero-section new-year-season relative isolate flex min-h-[calc(100svh-5rem)] items-center overflow-hidden bg-concept-dark ${isVisible ? 'visible' : ''}`}>
+      <NewYearFireworks />
       <div className="new-year-sparkles" aria-hidden="true">
         {Array.from({ length: 14 }, (_, index) => (
           <span
@@ -94,10 +97,8 @@ const Hero = ({ isVisible, scrollToSection }) => {
           <div className="mb-8 inline-flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-slate-300">
             <span className="new-year-badge">
               <Sparkles size={14} aria-hidden="true" />
-              Sylwester 2026 <span aria-hidden="true">·</span> Nowy rok 2027
+              Sylwester {currentYear} <span aria-hidden="true">·</span> Nowy rok {currentYear + 1}
             </span>
-            <span className="text-slate-500">·</span>
-            <span>Amerykańska motoryzacja</span>
           </div>
 
           <h1 className="hero-heading mb-7 max-w-3xl text-5xl font-semibold leading-[0.98] tracking-[-0.055em] text-white sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
@@ -112,7 +113,7 @@ const Hero = ({ isVisible, scrollToSection }) => {
           <div className="flex flex-col gap-3 sm:flex-row">
             <button
               onClick={() => scrollToSection('portfolio')}
-              className="neon-cta group inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-concept-red px-7 text-sm font-semibold text-white transition-colors hover:bg-red-700"
+              className="neon-cta group inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-concept-red px-7 text-sm font-semibold text-white transition-colors hover:bg-concept-red-dark"
             >
               Zobacz dostępne auta
               <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
@@ -126,6 +127,8 @@ const Hero = ({ isVisible, scrollToSection }) => {
               <ArrowRight size={17} />
             </button>
           </div>
+
+          <NewYearCountdown />
 
           <div className="mt-12 grid max-w-md grid-cols-2 gap-6 border-t border-white/15 pt-6 lg:mt-16">
             <div>

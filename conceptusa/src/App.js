@@ -160,7 +160,7 @@ const ConceptUSACars = () => {
     if (!drivetrain) return null;
     const type = drivetrain.toLowerCase();
     if (type.includes('awd') || type.includes('4wd') || type === '4x4') {
-      return <Settings size={16} className="text-orange-500" />;
+      return <Settings size={16} className="text-concept-blue" />;
     } else if (type.includes('fwd') || type.includes('front')) {
       return <ArrowUp size={16} className="text-blue-500" />;
     } else if (type.includes('rwd') || type.includes('rear')) {
@@ -378,7 +378,7 @@ const ConceptUSACars = () => {
       </a>
 
       <Helmet>
-        <title>✨ CONCEPT - Samochody z USA | Sylwester 2026</title>
+        <title>{`✨ CONCEPT - Samochody z USA | Sylwester ${new Date().getFullYear()}`}</title>
         <meta name="description" content="Sprowadzamy samochody z USA. Muscle cars, pickupy, SUVy. Pełna obsługa: faktura VAT, kredyty, leasingi. Odprawa celna port Gdynia." />
         <link rel="canonical" href="https://conceptusa.pl/" />
         <meta property="og:title" content="CONCEPT - Samochody z USA | Import aut z Ameryki" />
@@ -467,7 +467,7 @@ const ConceptUSACars = () => {
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 md:hidden">
           <button
             onClick={() => scrollToSection('order')}
-            className="bg-gradient-to-r from-concept-red to-red-700 text-white px-8 py-3.5 rounded-full font-bold text-sm tracking-widest uppercase shadow-[0_0_30px_rgba(220,38,38,0.5)] border border-red-500/50 flex items-center gap-2 animate-pulse-slow"
+            className="neon-cta bg-concept-red text-white px-8 py-3.5 rounded-full font-bold text-sm tracking-widest uppercase shadow-[0_0_30px_rgba(56,107,75,0.45)] border border-concept-blue/40 flex items-center gap-2"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
             Zamów auto

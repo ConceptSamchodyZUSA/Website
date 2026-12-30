@@ -219,7 +219,7 @@ const InquiryForm = ({ isVisible, formData, handleInputChange, handleSubmit, sub
             <button
               onClick={handleSubmit}
               disabled={submittingForm}
-              className={`relative w-full overflow-hidden group py-4 rounded-xl text-lg font-bold tracking-widest uppercase text-white bg-gradient-to-r from-concept-red to-red-700 transition-all duration-500 border border-red-500/50 flex items-center justify-center gap-3 ${submittingForm ? 'opacity-70 cursor-not-allowed' : 'hover:shadow-[0_0_30px_rgba(220,38,38,0.6)] hover:-translate-y-1'}`}
+              className={`neon-cta relative w-full overflow-hidden group py-4 rounded-xl text-lg font-bold tracking-widest uppercase text-white bg-concept-red transition-all duration-500 flex items-center justify-center gap-3 ${submittingForm ? 'opacity-70 cursor-not-allowed' : 'hover:-translate-y-1'}`}
             >
               {!submittingForm && (
                 <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent opacity-0 group-hover:opacity-100 group-hover:animate-scan"></div>

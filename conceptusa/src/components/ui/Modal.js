@@ -82,7 +82,7 @@ const Modal = ({
                   key={index}
                   onClick={(e) => { e.stopPropagation(); setCurrentImageIndex(index); }}
                   className={`flex-shrink-0 w-20 h-16 md:w-24 md:h-18 rounded-xl overflow-hidden border-2 transition-all duration-300 ${index === currentImageIndex
-                    ? 'border-concept-red shadow-[0_0_15px_rgba(220,38,38,0.4)] scale-105'
+                    ? 'border-concept-red shadow-[0_0_15px_rgba(56,107,75,0.4)] scale-105'
                     : 'border-white/10 opacity-50 hover:opacity-100 hover:border-white/30'
                     }`}
                 >
@@ -196,7 +196,7 @@ const Modal = ({
                 {selectedCar.status === 'available' ? (
                   <button
                     onClick={() => inquireAboutCar(selectedCar)}
-                    className="w-full bg-concept-red hover:bg-concept-red-dark text-white py-4 rounded-xl font-bold tracking-wide transition-all duration-300 hover:shadow-[0_0_20px_rgba(220,38,38,0.4)] hover:-translate-y-1"
+                    className="neon-cta w-full bg-concept-red hover:bg-concept-red-dark text-white py-4 rounded-xl font-bold tracking-wide transition-all duration-300 hover:shadow-[0_0_20px_rgba(56,107,75,0.4)] hover:-translate-y-1"
                   >
                     Zapytaj o ten samochód
                   </button>
@@ -212,7 +212,7 @@ const Modal = ({
                       setSelectedCar(null);
                       scrollToSection('order');
                     }}
-                    className="w-full bg-concept-blue hover:bg-blue-600 text-white py-4 rounded-xl font-bold tracking-wide transition-all duration-300 hover:shadow-[0_0_20px_rgba(59,130,246,0.4)] hover:-translate-y-1 flex items-center justify-center gap-3"
+                    className="w-full bg-concept-blue hover:bg-concept-blue-dark text-slate-950 py-4 rounded-xl font-bold tracking-wide transition-all duration-300 hover:shadow-[0_0_20px_rgba(210,181,110,0.3)] hover:-translate-y-1 flex items-center justify-center gap-3"
                   >
                     <Mail size={20} />
                     Zapytaj o podobny

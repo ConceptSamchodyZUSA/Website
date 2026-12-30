@@ -17,7 +17,7 @@ const CarCard = ({
       role="button"
       tabIndex={0}
       aria-label={`Zobacz szczegóły: ${car.brand} ${car.model}`}
-      className="group relative cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-slate-900/70 text-left shadow-lg shadow-black/10 transition duration-300 hover:-translate-y-1 hover:border-amber-200/40 hover:shadow-[0_10px_30px_rgba(212,175,112,0.15)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-concept-red"
+      className="group relative cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-slate-900/70 text-left shadow-lg shadow-black/10 transition duration-300 hover:-translate-y-1 hover:border-concept-blue/40 hover:shadow-[0_10px_30px_rgba(212,175,112,0.15)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-concept-red"
       onClick={() => openCarModal(car)}
       onKeyDown={(event) => {
         if (event.key === 'Enter' || event.key === ' ') {

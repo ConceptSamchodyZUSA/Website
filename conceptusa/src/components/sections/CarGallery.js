@@ -140,7 +140,7 @@ const CarGallery = ({
                       scrollToSection('portfolio');
                     }}
                     className={`min-w-[44px] h-[44px] rounded-xl font-semibold transition-all duration-300 ${currentPage === pageNum
-                      ? 'bg-concept-red text-white shadow-[0_0_15px_rgba(220,38,38,0.4)] scale-110'
+                      ? 'bg-concept-red text-white shadow-[0_0_15px_rgba(56,107,75,0.4)] scale-110'
                       : 'bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/5'
                       }`}
                   >
