@@ -1,14 +1,6 @@
 import React from 'react';
-import { ArrowRight, ChevronDown, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ChevronDown, ShieldCheck, Sparkles } from 'lucide-react';
 import { useCountUp } from '../../hooks/useAnimations';
-import {
-  HalloweenCobweb,
-  HalloweenSpider,
-  HalloweenPumpkin,
-  HalloweenBat,
-  HalloweenFloatingEmbers,
-  HalloweenBadge
-} from '../ui/HalloweenDecor';
 
 const backgroundImageFallback = '/background.jpg';
 
@@ -46,26 +38,21 @@ const Hero = ({ isVisible, scrollToSection }) => {
   };
 
   return (
-    <section id="home" className={`hero-section halloween-season relative isolate flex min-h-[calc(100svh-5rem)] items-center overflow-hidden bg-concept-dark ${isVisible ? 'visible' : ''}`}>
-      {/* Spooky floating embers in background */}
-      <HalloweenFloatingEmbers count={14} />
-
-      {/* Hero Halloween Decor Elements */}
-      <div className="halloween-decor" aria-hidden="true">
-        {/* Large corner cobweb in top-left */}
-        <HalloweenCobweb corner="top-left" size="lg" className="absolute top-0 left-0 z-10 opacity-55" />
-
-        {/* Playful hanging spider swinging above */}
-        <HalloweenSpider hanging={true} threadLength={60} size="md" className="absolute top-0 left-[18%] z-20 pointer-events-auto hidden sm:block" />
-
-        {/* Flying Bats */}
-        <HalloweenBat className="halloween-bat halloween-bat--one" />
-        <HalloweenBat className="halloween-bat halloween-bat--two" />
-        <HalloweenBat className="halloween-bat halloween-bat--three" />
-
-        {/* Carved Pumpkins with candle flame flicker */}
-        <HalloweenPumpkin variant="classic" size="lg" className="halloween-pumpkin halloween-pumpkin--left pointer-events-auto" glow={true} />
-        <HalloweenPumpkin variant="creepy" size="md" className="halloween-pumpkin halloween-pumpkin--right pointer-events-auto" glow={true} />
+    <section id="home" className={`hero-section new-year-season relative isolate flex min-h-[calc(100svh-5rem)] items-center overflow-hidden bg-concept-dark ${isVisible ? 'visible' : ''}`}>
+      <div className="new-year-sparkles" aria-hidden="true">
+        {Array.from({ length: 14 }, (_, index) => (
+          <span
+            key={index}
+            className="new-year-sparkle"
+            style={{
+              '--sparkle-left': `${(index * 37 + 9) % 96}%`,
+              '--sparkle-top': `${(index * 29 + 7) % 88}%`,
+              '--sparkle-delay': `${(index % 7) * -0.7}s`
+            }}
+          >
+            ✦
+          </span>
+        ))}
       </div>
 
       <div
@@ -76,9 +63,6 @@ const Hero = ({ isVisible, scrollToSection }) => {
       >
         <div className="hero-orbit" />
         <div className="hero-art-frame relative">
-          {/* Subtle spiderweb hugging top-right of car frame */}
-          <HalloweenCobweb corner="top-right" size="sm" className="absolute top-0 right-0 z-20 opacity-75" />
-
           <picture>
             <source
               srcSet="/optimized-images/background-400w.webp 400w,
@@ -97,7 +81,7 @@ const Hero = ({ isVisible, scrollToSection }) => {
           <div className="hero-art-shine" />
           <div className="hero-art-caption">
             <span className="hero-art-caption-mark">USA</span>
-            <span className="hero-art-caption-copy">Wybrane z charakterem<br />Sprowadzone z pewnością</span>
+            <span className="hero-art-caption-copy">Nowy rok.<br />Nowe możliwości.</span>
           </div>
         </div>
         <div className="hero-art-index"><span>01</span> / AMERICAN ICONS</div>
@@ -107,19 +91,22 @@ const Hero = ({ isVisible, scrollToSection }) => {
 
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-5 pb-28 pt-20 sm:px-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(300px,0.75fr)] lg:px-10">
         <div className="max-w-3xl text-left">
-          <div className="mb-8 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-slate-300">
-            <HalloweenBadge text="Halloween Edition" />
+          <div className="mb-8 inline-flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-slate-300">
+            <span className="new-year-badge">
+              <Sparkles size={14} aria-hidden="true" />
+              Sylwester 2026 <span aria-hidden="true">·</span> Nowy rok 2027
+            </span>
             <span className="text-slate-500">·</span>
             <span>Amerykańska motoryzacja</span>
           </div>
 
           <h1 className="hero-heading mb-7 max-w-3xl text-5xl font-semibold leading-[0.98] tracking-[-0.055em] text-white sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
-            Ikony z Ameryki
-            <span className="mt-3 block font-light text-slate-300">na Twoich zasadach.</span>
+            Nowy rok.
+            <span className="mt-3 block font-light text-slate-300">Nowa droga.</span>
           </h1>
 
           <p className="mb-9 max-w-lg text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
-            Znajdziemy, sprawdzimy i dostarczymy auto, którego naprawdę chcesz. Ty wybierasz samochód — my zajmujemy się całą resztą.
+            Zacznij nowy rok za kierownicą auta, o którym marzysz. Znajdziemy, sprawdzimy i sprowadzimy je z USA — Ty wybierasz, my zajmujemy się całą resztą.
           </p>
 
           <div className="flex flex-col gap-3 sm:flex-row">

@@ -372,13 +372,13 @@ const ConceptUSACars = () => {
   };
 
   return (
-    <div className="halloween-site min-h-screen bg-concept-dark text-white font-sans selection:bg-concept-red selection:text-white">
+    <div className="new-year-site min-h-screen bg-concept-dark text-white font-sans selection:bg-concept-red selection:text-white">
       <a href="#home" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-concept-red focus:text-white rounded-br-lg font-bold shadow-xl">
         Przejdź do głównej treści
       </a>
 
       <Helmet>
-        <title>🎃 CONCEPT - Samochody z USA | Halloween Edition 👻</title>
+        <title>✨ CONCEPT - Samochody z USA | Sylwester 2026</title>
         <meta name="description" content="Sprowadzamy samochody z USA. Muscle cars, pickupy, SUVy. Pełna obsługa: faktura VAT, kredyty, leasingi. Odprawa celna port Gdynia." />
         <link rel="canonical" href="https://conceptusa.pl/" />
         <meta property="og:title" content="CONCEPT - Samochody z USA | Import aut z Ameryki" />
