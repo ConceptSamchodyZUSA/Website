@@ -1,85 +1,94 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { PartyPopper } from 'lucide-react';
+import { getNewYearState } from '../../utils/newYear';
+import { createFireworks } from './fireworksEngine';
 
-const getCountdown = () => {
-  const now = new Date();
-  const nextNewYear = new Date(now.getFullYear() + 1, 0, 1);
-  const remainingSeconds = Math.max(0, Math.floor((nextNewYear - now) / 1000));
-
-  return {
-    days: Math.floor(remainingSeconds / 86400),
-    hours: Math.floor((remainingSeconds % 86400) / 3600),
-    minutes: Math.floor((remainingSeconds % 3600) / 60),
-    seconds: remainingSeconds % 60
-  };
-};
+const CELEBRATE_EVENT = 'new-year:celebrate';
+const celebrate = () => window.dispatchEvent(new Event(CELEBRATE_EVENT));
+const prefersReducedMotion = () => Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
 
 export const NewYearFireworks = () => {
-  const fireworks = [
-    { top: '20%', left: '64%', delay: '0s', color: 'gold' },
-    { top: '39%', left: '88%', delay: '1.1s', color: 'mint' },
-    { top: '9%', left: '45%', delay: '2.2s', color: 'rose' },
-    { top: '64%', left: '73%', delay: '3.1s', color: 'gold' }
-  ];
-  const sparkCount = 30;
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const context = !prefersReducedMotion() && canvas.getContext('2d');
+    if (!context) return undefined;
+
+    const show = createFireworks(canvas, context);
+    const stage = canvas.parentElement;
+
+    const handlePointerDown = (event) => {
+      if (event.button !== 0 || event.target.closest('a, button, input, textarea')) return;
+      const { left, top } = canvas.getBoundingClientRect();
+      show.launch(event.clientX - left, event.clientY - top);
+    };
+
+    const resizeObserver = new ResizeObserver(show.resize);
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) show.start();
+      else show.stop();
+    });
+
+    resizeObserver.observe(canvas);
+    visibilityObserver.observe(canvas);
+    stage.addEventListener('pointerdown', handlePointerDown);
+    window.addEventListener(CELEBRATE_EVENT, show.celebrate);
+
+    return () => {
+      show.stop();
+      resizeObserver.disconnect();
+      visibilityObserver.disconnect();
+      stage.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener(CELEBRATE_EVENT, show.celebrate);
+    };
+  }, []);
+
+  return <canvas ref={canvasRef} className="new-year-fireworks" aria-hidden="true" />;
+};
+
+export const NewYearGarland = () => {
+  const swags = 6;
+  const bulbsPerSwag = 5;
+  const wire = Array.from({ length: swags }, (_, index) => `Q ${index * 100 + 50} 40 ${(index + 1) * 100} 4`).join(' ');
 
   return (
-    <div className="new-year-fireworks" aria-hidden="true">
-      {fireworks.map((firework, index) => (
-        <span
-          key={index}
-          className={`new-year-firework new-year-firework--${firework.color}`}
-          style={{
-            top: firework.top,
-            left: firework.left,
-            '--firework-delay': firework.delay
-          }}
-        >
-          {Array.from({ length: sparkCount }, (_, sparkIndex) => {
-            const angleSeed = Math.sin((sparkIndex + 1) * 12.9898) * 43758.5453;
-            const distanceSeed = Math.sin((sparkIndex + 1) * 39.346) * 19341.17;
-            const angleVariation = angleSeed - Math.floor(angleSeed);
-            const distanceVariation = distanceSeed - Math.floor(distanceSeed);
-            const angle = (sparkIndex * 360) / sparkCount + (angleVariation - 0.5) * 9;
-            const angleRadians = (angle * Math.PI) / 180;
-            const distance = 56 + distanceVariation * 62;
-            const fall = 12 + distanceVariation * 16;
-            const sparkX = Math.sin(angleRadians) * distance;
-            const sparkY = -Math.cos(angleRadians) * distance;
-            const tailLength = 10 + distanceVariation * 12;
+    <div className="new-year-garland" aria-hidden="true">
+      <svg viewBox={`0 0 ${swags * 100} 40`} preserveAspectRatio="none">
+        <path d={`M 0 4 ${wire}`} vectorEffect="non-scaling-stroke" />
+      </svg>
+      {Array.from({ length: swags * bulbsPerSwag }, (_, index) => {
+        const position = ((index % bulbsPerSwag) + 0.5) / bulbsPerSwag;
 
-            return (
-              <span
-                key={sparkIndex}
-                className="new-year-firework-spark"
-                style={{
-                  '--spark-angle': `${angle}deg`,
-                  '--spark-mid-x': `${Math.round(sparkX * 0.35)}px`,
-                  '--spark-mid-y': `${Math.round(sparkY * 0.35)}px`,
-                  '--spark-x': `${Math.round(sparkX)}px`,
-                  '--spark-y': `${Math.round(sparkY)}px`,
-                  '--spark-fall-x': `${Math.round(sparkX * 1.08)}px`,
-                  '--spark-fall-y': `${Math.round(sparkY * 1.08 + fall)}px`,
-                  '--spark-end-x': `${Math.round(sparkX * 1.14)}px`,
-                  '--spark-end-y': `${Math.round(sparkY * 1.14 + fall * 2)}px`,
-                  '--spark-tail': `${tailLength}px`,
-                  '--spark-delay': `${(angleVariation * 0.12).toFixed(2)}s`
-                }}
-              />
-            );
-          })}
-        </span>
-      ))}
+        return (
+          <span
+            key={index}
+            className="new-year-bulb"
+            style={{
+              left: `${((index + 0.5) / (swags * bulbsPerSwag)) * 100}%`,
+              top: `${4 + 72 * position * (1 - position)}px`,
+              animationDelay: `${(index % 3) * -0.8}s`
+            }}
+          />
+        );
+      })}
     </div>
   );
 };
 
 export const NewYearCountdown = () => {
-  const [countdown, setCountdown] = useState(getCountdown);
+  const [countdown, setCountdown] = useState(getNewYearState);
+  const wasCelebrating = useRef(countdown.isCelebrating);
 
   useEffect(() => {
-    const timer = window.setInterval(() => setCountdown(getCountdown()), 1000);
+    const timer = window.setInterval(() => setCountdown(getNewYearState()), 1000);
     return () => window.clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    if (countdown.isCelebrating && !wasCelebrating.current) celebrate();
+    wasCelebrating.current = countdown.isCelebrating;
+  }, [countdown.isCelebrating]);
 
   const units = [
     { value: countdown.days, label: 'dni' },
@@ -89,16 +98,28 @@ export const NewYearCountdown = () => {
   ];
 
   return (
-    <div className="new-year-countdown" role="timer" aria-label="Odliczanie do Nowego Roku">
-      <span className="new-year-countdown-label">Do nowego roku</span>
-      <div className="new-year-countdown-units">
-        {units.map(({ value, label }) => (
-          <span className="new-year-countdown-unit" key={label}>
-            <strong>{String(value).padStart(2, '0')}</strong>
-            <span>{label}</span>
-          </span>
-        ))}
-      </div>
+    <div className="new-year-countdown">
+      {countdown.isCelebrating ? (
+        <p className="new-year-greeting" role="status">Szczęśliwego Nowego Roku {countdown.year}!</p>
+      ) : (
+        <div className="new-year-countdown-timer" role="timer" aria-label="Odliczanie do Nowego Roku">
+          <span className="new-year-countdown-label">Do nowego roku</span>
+          <div className="new-year-countdown-units">
+            {units.map(({ value, label }) => (
+              <span className="new-year-countdown-unit" key={label}>
+                <strong>{String(value).padStart(2, '0')}</strong>
+                <span>{label}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+      {!prefersReducedMotion() && (
+        <button type="button" className="new-year-celebrate" onClick={celebrate}>
+          <PartyPopper size={15} aria-hidden="true" />
+          Odpal fajerwerki
+        </button>
+      )}
     </div>
   );
 };

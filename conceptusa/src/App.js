@@ -13,6 +13,8 @@ import CarGallery from './components/sections/CarGallery';
 import InquiryForm from './components/sections/InquiryForm';
 import Contact from './components/sections/Contact';
 import Modal from './components/ui/Modal';
+import NewYearWishes from './components/sections/NewYearWishes';
+import { getNewYearState } from './utils/newYear';
 
 // Use WebP for better performance (30% smaller)
 const backgroundImageWebP = '/optimized-images/background-1200w.webp';
@@ -378,7 +380,7 @@ const ConceptUSACars = () => {
       </a>
 
       <Helmet>
-        <title>{`✨ CONCEPT - Samochody z USA | Sylwester ${new Date().getFullYear()}`}</title>
+        <title>{`CONCEPT - Samochody z USA | Sylwester ${getNewYearState().year - 1}`}</title>
         <meta name="description" content="Sprowadzamy samochody z USA. Muscle cars, pickupy, SUVy. Pełna obsługa: faktura VAT, kredyty, leasingi. Odprawa celna port Gdynia." />
         <link rel="canonical" href="https://conceptusa.pl/" />
         <meta property="og:title" content="CONCEPT - Samochody z USA | Import aut z Ameryki" />
@@ -448,6 +450,8 @@ const ConceptUSACars = () => {
           setCurrentPage={setCurrentPage}
           scrollToSection={scrollToSection}
         />
+
+        <NewYearWishes scrollToSection={scrollToSection} />
 
         <InquiryForm
           isVisible={visibleSections.has('order')}

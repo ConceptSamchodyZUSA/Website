@@ -1,12 +1,13 @@
 import React from 'react';
 import { ArrowRight, ChevronDown, ShieldCheck, Sparkles } from 'lucide-react';
 import { useCountUp } from '../../hooks/useAnimations';
-import { NewYearCountdown, NewYearFireworks } from '../ui/NewYearDecor';
+import { NewYearCountdown, NewYearFireworks, NewYearGarland } from '../ui/NewYearDecor';
+import { getNewYearState } from '../../utils/newYear';
 
 const backgroundImageFallback = '/background.jpg';
 
 const Hero = ({ isVisible, scrollToSection }) => {
-  const currentYear = new Date().getFullYear();
+  const { year: newYear } = getNewYearState();
   const { ref: carsCountRef, count: carsCount } = useCountUp(2000, 2200);
   const { ref: safetyCountRef, count: safetyCount } = useCountUp(100, 1800);
 
@@ -42,21 +43,7 @@ const Hero = ({ isVisible, scrollToSection }) => {
   return (
     <section id="home" className={`hero-section new-year-season relative isolate flex min-h-[calc(100svh-5rem)] items-center overflow-hidden bg-concept-dark ${isVisible ? 'visible' : ''}`}>
       <NewYearFireworks />
-      <div className="new-year-sparkles" aria-hidden="true">
-        {Array.from({ length: 14 }, (_, index) => (
-          <span
-            key={index}
-            className="new-year-sparkle"
-            style={{
-              '--sparkle-left': `${(index * 37 + 9) % 96}%`,
-              '--sparkle-top': `${(index * 29 + 7) % 88}%`,
-              '--sparkle-delay': `${(index % 7) * -0.7}s`
-            }}
-          >
-            ✦
-          </span>
-        ))}
-      </div>
+      <NewYearGarland />
 
       <div
         className="hero-art"
@@ -97,7 +84,7 @@ const Hero = ({ isVisible, scrollToSection }) => {
           <div className="mb-8 inline-flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-slate-300">
             <span className="new-year-badge">
               <Sparkles size={14} aria-hidden="true" />
-              Sylwester {currentYear} <span aria-hidden="true">·</span> Nowy rok {currentYear + 1}
+              Sylwester {newYear - 1} <span aria-hidden="true">·</span> Nowy rok {newYear}
             </span>
           </div>
 
