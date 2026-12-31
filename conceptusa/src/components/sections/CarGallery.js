@@ -1,11 +1,22 @@
 import React from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import CarCard from '../ui/CarCard';
+import SectionHeading from '../ui/SectionHeading';
+import { formatCarCount, SORT_OPTIONS } from '../../utils/carFilters';
 
 const CarGallery = ({
   isVisible,
   activeFilter,
   setActiveFilter,
+  query,
+  setQuery,
+  brandFilter,
+  setBrandFilter,
+  brands,
+  sortBy,
+  setSortBy,
+  resetFilters,
+  requestOffer,
   loading,
   filteredCars,
   currentCars,
@@ -18,23 +29,22 @@ const CarGallery = ({
   setCurrentPage,
   scrollToSection
 }) => {
+  const wanted = [brandFilter, query.trim()].filter(Boolean).join(' ');
+  const isNarrowed = Boolean(wanted) || activeFilter !== 'all';
+
   return (
-    <section id="portfolio" className={`py-24 bg-concept-dark relative z-10 ${isVisible ? 'visible' : ''}`}>
-      <div className="absolute inset-0 bg-gradient-to-b from-concept-dark/40 to-transparent pointer-events-none"></div>
+    <section id="portfolio" className={`section-block section-block--raised ${isVisible ? 'visible' : ''}`}>
+      <div className="section-container">
+        <SectionHeading
+          eyebrow="Nasza oferta"
+          title="Auta z"
+          accent="charakterem."
+          description="Sprawdzone samochody z USA, gotowe na kolejnego właściciela."
+          align="left"
+        />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-concept-red">Nasza oferta</p>
-            <h2 className="font-heading text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
-              Auta z <span className="text-slate-400">charakterem.</span>
-            </h2>
-            <p className="mt-3 max-w-xl text-sm leading-6 text-slate-400 sm:text-base">
-              Sprawdzone samochody z USA, gotowe na kolejnego właściciela.
-            </p>
-          </div>
-
-          <div className="inline-flex w-fit max-w-full gap-1 overflow-x-auto rounded-xl border border-white/10 bg-white/[0.04] p-1">
+        <div className="gallery-toolbar">
+          <div className="gallery-segmented">
             {[
               { id: 'all', label: 'Wszystkie' },
               { id: 'available', label: 'Dostępne' },
@@ -45,15 +55,55 @@ const CarGallery = ({
                 type="button"
                 onClick={() => setActiveFilter(filter.id)}
                 aria-pressed={activeFilter === filter.id}
-                className={`whitespace-nowrap rounded-lg px-4 py-2.5 text-sm font-medium transition-colors ${activeFilter === filter.id
-                  ? 'bg-white text-slate-950 shadow-sm'
-                  : 'text-slate-400 hover:text-white'
-                  }`}
               >
                 {filter.label}
               </button>
             ))}
           </div>
+
+          <label className="gallery-field gallery-search">
+            <Search size={17} aria-hidden="true" />
+            <span className="sr-only">Szukaj auta</span>
+            <input
+              type="text"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Szukaj: marka, model, rocznik"
+            />
+            {query && (
+              <button type="button" aria-label="Wyczyść wyszukiwanie" onClick={() => setQuery('')}>
+                <X size={15} />
+              </button>
+            )}
+          </label>
+
+          <label className="gallery-field">
+            <span className="sr-only">Sortowanie</span>
+            <select value={sortBy} onChange={(event) => setSortBy(event.target.value)}>
+              {SORT_OPTIONS.map((option) => (
+                <option key={option.id} value={option.id}>{option.label}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap gap-2">
+            {brands.length > 1 && brands.map((brand) => (
+              <button
+                key={brand}
+                type="button"
+                className="gallery-chip"
+                aria-pressed={brandFilter === brand}
+                onClick={() => setBrandFilter(brandFilter === brand ? '' : brand)}
+              >
+                {brand}
+              </button>
+            ))}
+          </div>
+          {!loading && (
+            <p className="ml-auto text-sm text-slate-500" role="status">{formatCarCount(filteredCars.length)}</p>
+          )}
         </div>
 
         {/* Loading Skeletons */}
@@ -82,9 +132,32 @@ const CarGallery = ({
 
         {/* No cars message */}
         {!loading && filteredCars.length === 0 && (
-          <div className="text-center py-24 glass-panel rounded-3xl">
-            <p className="text-2xl text-slate-300 font-light tracking-wide">Brak samochodów w tej kategorii</p>
-            <p className="text-slate-500 mt-4">Spróbuj zmienić filtry lub wróć później.</p>
+          <div className="text-center px-6 py-20 glass-panel rounded-3xl">
+            {isNarrowed ? (
+              <>
+                <p className="text-2xl text-slate-200 font-light tracking-wide">
+                  {wanted ? `Nie mamy teraz w ofercie: ${wanted}` : 'Brak samochodów w tej kategorii'}
+                </p>
+                <p className="text-slate-400 mt-4">Możemy znaleźć i sprowadzić je dla Ciebie z USA.</p>
+                <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                  <button
+                    type="button"
+                    className="neon-cta inline-flex items-center gap-2 rounded-full bg-concept-red px-6 py-3 text-sm font-semibold text-white"
+                    onClick={() => requestOffer(wanted ? `Szukam: ${wanted}. Proszę o propozycje.` : '')}
+                  >
+                    Zamów to auto <ArrowRight size={16} aria-hidden="true" />
+                  </button>
+                  <button type="button" className="gallery-chip" onClick={resetFilters}>
+                    Wyczyść filtry
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <p className="text-2xl text-slate-300 font-light tracking-wide">Brak samochodów w ofercie</p>
+                <p className="text-slate-500 mt-4">Wróć później lub napisz do nas, czego szukasz.</p>
+              </>
+            )}
           </div>
         )}
 

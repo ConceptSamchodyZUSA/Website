@@ -12,7 +12,10 @@ import VehicleProcess from './components/sections/VehicleProcess';
 import CarGallery from './components/sections/CarGallery';
 import InquiryForm from './components/sections/InquiryForm';
 import Contact from './components/sections/Contact';
+import { getBrands, selectCars } from './utils/carFilters';
 import Modal from './components/ui/Modal';
+import BrandStrip from './components/sections/BrandStrip';
+import BackToTop from './components/ui/BackToTop';
 
 // Use WebP for better performance (30% smaller)
 const backgroundImageWebP = '/optimized-images/background-1200w.webp';
@@ -22,6 +25,9 @@ const ConceptUSACars = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeFilter, setActiveFilter] = useState('all');
+  const [query, setQuery] = useState('');
+  const [brandFilter, setBrandFilter] = useState('');
+  const [sortBy, setSortBy] = useState('newest');
   const [selectedCar, setSelectedCar] = useState(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [cars, setCars] = useState([]);
@@ -110,15 +116,7 @@ const ConceptUSACars = () => {
     setLoading(false);
   };
 
-  const filteredCars = (activeFilter === 'all'
-    ? cars
-    : cars.filter(car => car.status === activeFilter))
-    .sort((a, b) => {
-      // Available cars first
-      if (a.status === 'available' && b.status !== 'available') return -1;
-      if (a.status !== 'available' && b.status === 'available') return 1;
-      return 0;
-    });
+  const filteredCars = selectCars(cars, { status: activeFilter, query, brand: brandFilter, sortBy });
 
   // Pagination logic
   const totalPages = Math.ceil(filteredCars.length / carsPerPage);
@@ -126,10 +124,16 @@ const ConceptUSACars = () => {
   const endIndex = startIndex + carsPerPage;
   const currentCars = filteredCars.slice(startIndex, endIndex);
 
-  // Reset to page 1 when filter changes
+  // Reset to page 1 when filters change
   useEffect(() => {
     setCurrentPage(1);
-  }, [activeFilter]);
+  }, [activeFilter, query, brandFilter, sortBy]);
+
+  const resetFilters = () => {
+    setActiveFilter('all');
+    setQuery('');
+    setBrandFilter('');
+  };
 
   const scrollToSection = (id) => {
     const element = document.getElementById(id);
@@ -137,6 +141,12 @@ const ConceptUSACars = () => {
       element.scrollIntoView({ behavior: 'smooth' });
       setIsMenuOpen(false);
     }
+  };
+
+  // Prefills the message without overwriting anything the visitor has already typed.
+  const requestOffer = (message) => {
+    setFormData((current) => ({ ...current, message: current.message || message }));
+    scrollToSection('order');
   };
 
   // Image gallery navigation
@@ -428,14 +438,25 @@ const ConceptUSACars = () => {
       <div className="pt-20">
         <Hero isVisible={visibleSections.has('home')} scrollToSection={scrollToSection} backgroundImageFallback={backgroundImageFallback} backgroundImageWebP={backgroundImageWebP} />
 
-        <About isVisible={visibleSections.has('about')} />
+        <BrandStrip />
 
-        <VehicleProcess isVisible={visibleSections.has('process')} />
+        <About isVisible={visibleSections.has('about')} requestOffer={requestOffer} />
+
+        <VehicleProcess isVisible={visibleSections.has('process')} requestOffer={requestOffer} />
 
         <CarGallery
           isVisible={visibleSections.has('portfolio')}
           activeFilter={activeFilter}
           setActiveFilter={setActiveFilter}
+          query={query}
+          setQuery={setQuery}
+          brandFilter={brandFilter}
+          setBrandFilter={setBrandFilter}
+          brands={getBrands(cars)}
+          sortBy={sortBy}
+          setSortBy={setSortBy}
+          resetFilters={resetFilters}
+          requestOffer={requestOffer}
           loading={loading}
           filteredCars={filteredCars}
           currentCars={currentCars}
@@ -462,12 +483,14 @@ const ConceptUSACars = () => {
 
       <Footer />
 
+      <BackToTop visible={isScrolled} onClick={() => scrollToSection('home')} />
+
       {/* Sticky Mobile CTA */}
       {isScrolled && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 md:hidden">
           <button
             onClick={() => scrollToSection('order')}
-            className="bg-gradient-to-r from-concept-red to-red-700 text-white px-8 py-3.5 rounded-full font-bold text-sm tracking-widest uppercase shadow-[0_0_30px_rgba(220,38,38,0.5)] border border-red-500/50 flex items-center gap-2 animate-pulse-slow"
+            className="whitespace-nowrap bg-gradient-to-r from-concept-red to-red-700 text-white px-8 py-3.5 rounded-full font-bold text-sm tracking-widest uppercase shadow-[0_0_30px_rgba(220,38,38,0.5)] border border-red-500/50 flex items-center gap-2 animate-pulse-slow"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
             Zamów auto

@@ -1,16 +1,12 @@
 import React from 'react';
 import { Phone, Mail, Facebook, Instagram, ChevronRight } from 'lucide-react';
+import SectionHeading from '../ui/SectionHeading';
 
 const Contact = ({ isVisible }) => {
   return (
-    <section id="contact" className={`py-24 bg-concept-dark/95 relative z-10 border-t border-white/5 ${isVisible ? 'visible' : ''}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-6 font-heading">
-          <span className="text-concept-red">Skontaktuj się</span> z nami
-        </h2>
-        <p className="text-center text-slate-400 mb-16 text-lg font-light tracking-wide">
-          Odpowiadamy w ciągu 24h!
-        </p>
+    <section id="contact" className={`section-block section-block--raised ${isVisible ? 'visible' : ''}`}>
+      <div className="section-container">
+        <SectionHeading eyebrow="Kontakt" title="Skontaktuj się" accent="z nami" description="Odpowiadamy w ciągu 24h!" />
 
         {/* Main contact cards */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
@@ -38,7 +34,7 @@ const Contact = ({ isVisible }) => {
               <Mail size={36} />
             </div>
             <h3 className="text-xl font-bold mb-2 text-white font-heading tracking-wide">Email</h3>
-            <p className="text-white font-medium mb-2 text-base">conceptusacars@gmail.com</p>
+            <p className="text-white font-medium mb-2 text-base break-all">conceptusacars@gmail.com</p>
             <p className="text-slate-400 text-sm font-light">Odpisujemy w 24h</p>
           </a>
 
@@ -70,7 +66,7 @@ const Contact = ({ isVisible }) => {
               <Instagram size={36} />
             </div>
             <h3 className="text-xl font-bold mb-2 text-white font-heading tracking-wide">Instagram</h3>
-            <p className="text-white font-medium mb-2">@concept_samochody_z...</p>
+            <p className="text-white font-medium mb-2 break-all">@concept_samochody_z_usa</p>
             <p className="text-slate-400 text-sm font-light">Śledź nasze realizacje</p>
           </a>
         </div>

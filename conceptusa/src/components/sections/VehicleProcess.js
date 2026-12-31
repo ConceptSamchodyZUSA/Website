@@ -1,129 +1,80 @@
 import React, { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ArrowRight, ClipboardCheck, FileCheck2, Gavel, KeyRound, MessageSquare, Search, Ship, Wrench } from 'lucide-react';
+import SectionHeading from '../ui/SectionHeading';
 
-const VehicleProcess = ({ isVisible }) => {
+const PROCESSES = {
+  ready: {
+    label: 'Auto na gotowo',
+    summaryTitle: 'Pełna obsługa',
+    summary: 'Wszystko robimy my - od zakupu w USA, przez naprawę i rejestrację. Auto gotowe do jazdy od pierwszego dnia!',
+    message: 'Interesuje mnie opcja „Auto na gotowo”.',
+    steps: [
+      { icon: Gavel, title: 'Zakup w USA', desc: 'Aukcje w USA' },
+      { icon: Ship, title: 'Transport', desc: 'Port Gdynia' },
+      { icon: FileCheck2, title: 'Odprawa celna', desc: 'W Gdyni' },
+      { icon: Wrench, title: 'Naprawa', desc: 'Pełny serwis' },
+      { icon: ClipboardCheck, title: 'Rejestracja', desc: 'W Polsce' },
+      { icon: KeyRound, title: 'Odbiór', desc: 'Gotowe z kluczykiem' }
+    ]
+  },
+  custom: {
+    label: 'Auto pod dom',
+    summaryTitle: 'Niższa cena',
+    summary: 'Zajmujemy się zakupem, transportem i odprawą celną. Ty sam decydujesz o naprawie i rejestracji - pełna kontrola kosztów.',
+    message: 'Interesuje mnie opcja „Samochód pod dom”.',
+    steps: [
+      { icon: MessageSquare, title: 'Kontakt', desc: 'Powiedz czego szukasz' },
+      { icon: Search, title: 'Wyszukiwanie i zakup', desc: 'Kupujemy auto w USA' },
+      { icon: Ship, title: 'Transport i odprawa', desc: 'Odprawa celna w Gdyni' },
+      { icon: KeyRound, title: 'Odbiór', desc: 'Odbierasz auto, ty naprawiasz' }
+    ]
+  }
+};
+
+const VehicleProcess = ({ isVisible, requestOffer }) => {
   const [processType, setProcessType] = useState('ready');
+  const process = PROCESSES[processType];
 
   return (
-    <section id="process" className={`py-24 bg-concept-dark/95 relative overflow-hidden ${isVisible ? 'visible' : ''}`}>
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-blue-900/5 to-transparent pointer-events-none"></div>
+    <section id="process" className={`section-block section-block--raised ${isVisible ? 'visible' : ''}`}>
+      <div className="section-container">
+        <SectionHeading eyebrow="Od aukcji po kluczyki" title="Jak to" accent="działa?" description="Wybierz opcję, która Cię interesuje" />
 
-      {/* Dynamic Background Glows */}
-      <div className="absolute top-1/4 -right-48 w-[500px] h-[500px] bg-concept-red/10 rounded-full mix-blend-screen filter blur-[120px] opacity-50 pointer-events-none animate-pulse-slow"></div>
-      <div className="absolute bottom-1/4 -left-48 w-[500px] h-[500px] bg-concept-blue/10 rounded-full mix-blend-screen filter blur-[120px] opacity-50 pointer-events-none animate-pulse-slow" style={{ animationDelay: '1.5s' }}></div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-6 font-heading">
-          Jak to <span className="text-concept-blue">działa</span>?
-        </h2>
-        <p className="text-center text-slate-400 mb-16 text-lg font-light tracking-wide">
-          Wybierz opcję, która Cię interesuje
-        </p>
-
-        {/* Toggle Buttons */}
-        <div className="flex flex-col sm:flex-row justify-center gap-6 mb-20">
-          <button
-            onClick={() => setProcessType('ready')}
-            className={`relative px-10 py-5 rounded-2xl font-bold tracking-widest text-sm transition-all duration-500 overflow-hidden group ${processType === 'ready'
-              ? 'bg-gradient-to-br from-concept-red/25 to-red-950/30 text-white shadow-[0_0_40px_rgba(220,38,38,0.25)]'
-              : 'glass border border-white/5 text-slate-400 hover:text-white hover:bg-white/10'
-              }`}
-          >
-            {processType === 'ready' && (
-              <div className="absolute inset-0 border-2 border-transparent rounded-2xl [background:linear-gradient(theme(colors.red.400),theme(colors.red.700))_border-box] [mask:linear-gradient(#fff_0_0)_padding-box,linear-gradient(#fff_0_0)] mask-composite-exclude opacity-70 animate-pulse-slow"></div>
-            )}
-            <span className="relative z-10 flex items-center justify-center">
-              <span className="mr-3 text-xl group-hover:scale-110 transition-transform">🚗</span> AUTO NA GOTOWO
-            </span>
-          </button>
-          <button
-            onClick={() => setProcessType('custom')}
-            className={`relative px-10 py-5 rounded-2xl font-bold tracking-widest text-sm transition-all duration-500 overflow-hidden group ${processType === 'custom'
-              ? 'bg-gradient-to-br from-concept-blue/40 to-blue-900/20 text-white shadow-[0_0_40px_rgba(59,130,246,0.3)]'
-              : 'glass border border-white/5 text-slate-400 hover:text-white hover:bg-white/10'
-              }`}
-          >
-            {processType === 'custom' && (
-              <div className="absolute inset-0 border-2 border-transparent rounded-2xl [background:linear-gradient(theme(colors.blue.400),theme(colors.blue.600))_border-box] [mask:linear-gradient(#fff_0_0)_padding-box,linear-gradient(#fff_0_0)] mask-composite-exclude opacity-70 animate-pulse-slow"></div>
-            )}
-            <span className="relative z-10 flex items-center justify-center">
-              <span className="mr-3 text-xl group-hover:scale-110 transition-transform">🎯</span> AUTO POD DOM
-            </span>
-          </button>
+        <div className="mb-16 flex justify-center">
+          <div className="gallery-segmented">
+            {Object.entries(PROCESSES).map(([id, { label }]) => (
+              <button key={id} type="button" aria-pressed={processType === id} onClick={() => setProcessType(id)}>
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* Process Steps - Auto na gotowo */}
-        {processType === 'ready' && (
-          <div className="grid grid-cols-2 md:grid-cols-6 gap-6 md:gap-4 animate-fade-in-up">
-            {[
-              { num: '01', title: 'Zakup w USA', desc: 'Aukcje w USA', icon: '🇺🇸' },
-              { num: '02', title: 'Transport', desc: 'Port Gdynia', icon: '🚢' },
-              { num: '03', title: 'Odprawa celna', desc: 'W Gdyni', icon: '📋' },
-              { num: '04', title: 'Naprawa', desc: 'Pełny serwis', icon: '🔨' },
-              { num: '05', title: 'Rejestracja', desc: 'W Polsce', icon: '📝' },
-              { num: '06', title: 'Odbiór', desc: 'Gotowe z kluczykiem', icon: '🎉' }
-            ].map((step, idx) => (
-              <div key={idx} className="relative group">
-                <div className="glass-panel p-6 rounded-2xl text-center hover:bg-concept-red/5 border hover:border-concept-red/30 transition-all duration-300 hover:-translate-y-2 h-full flex flex-col justify-center">
-                  <div className="text-3xl mb-4 group-hover:scale-110 transition-transform duration-300">{step.icon}</div>
-                  <div className="text-xs font-bold font-sans text-red-400/80 mb-2 tracking-widest">{step.num}</div>
-                  <h3 className="text-sm font-bold text-white mb-2">{step.title}</h3>
-                  <p className="text-xs text-slate-400 font-light">{step.desc}</p>
-                </div>
-                {idx < 5 && (
-                  <div className="hidden md:flex absolute top-1/2 -right-3 transform -translate-y-1/2 z-10 w-6 h-6 items-center justify-center">
-                    <ChevronDown className="rotate-[-90deg] text-concept-red/60" size={20} />
-                  </div>
-                )}
+        <ol key={processType} className="timeline" style={{ '--steps': process.steps.length }}>
+          {process.steps.map(({ icon: Icon, title, desc }, index) => (
+            <li key={title} className="timeline-step" style={{ '--step': index }}>
+              <span className="timeline-node"><Icon size={22} aria-hidden="true" /></span>
+              <div>
+                <p className="timeline-number">Krok {index + 1}</p>
+                <h3 className="mb-1 text-base font-bold text-white">{title}</h3>
+                <p className="text-sm font-light leading-relaxed text-slate-400">{desc}</p>
               </div>
-            ))}
-          </div>
-        )}
+            </li>
+          ))}
+        </ol>
 
-        {/* Process Steps - Auto pod dom */}
-        {processType === 'custom' && (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 animate-fade-in-up">
-            {[
-              { num: '01', title: 'Kontakt', desc: 'Powiedz czego szukasz', icon: '💬' },
-              { num: '02', title: 'Wyszukiwanie i zakup', desc: 'Kupujemy auto w USA', icon: '🔎' },
-              { num: '03', title: 'Transport i odprawa', desc: 'Odprawa celna w Gdyni', icon: '🚢' },
-              { num: '04', title: 'Odbiór', desc: 'Odbierasz auto, ty naprawiasz', icon: '🎊' }
-            ].map((step, idx) => (
-              <div key={idx} className="relative group">
-                <div className="glass-panel p-8 rounded-2xl text-center hover:bg-concept-blue/5 border hover:border-concept-blue/30 transition-all duration-300 hover:-translate-y-2 h-full flex flex-col justify-center">
-                  <div className="text-4xl mb-6 group-hover:scale-110 transition-transform duration-300">{step.icon}</div>
-                  <div className="text-xs font-bold font-sans text-concept-blue/70 mb-3 tracking-widest">{step.num}</div>
-                  <h3 className="text-base font-bold text-white mb-3">{step.title}</h3>
-                  <p className="text-sm text-slate-400 font-light leading-relaxed">{step.desc}</p>
-                </div>
-                {idx < 3 && (
-                  <div className="hidden md:flex absolute top-1/2 -right-4 transform -translate-y-1/2 z-10 w-8 h-8 items-center justify-center">
-                    <ChevronDown className="rotate-[-90deg] text-concept-blue/50" size={24} />
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Info Box */}
-        <div className={`mt-16 glass p-8 md:p-10 rounded-2xl text-center max-w-4xl mx-auto transition-all duration-500 ${processType === 'ready'
-          ? 'border-l-4 border-l-concept-red'
-          : 'border-l-4 border-l-concept-blue'
-          }`}>
-          {processType === 'ready' ? (
-            <p className="text-lg md:text-xl text-slate-300 font-light leading-relaxed">
-              <span className="text-red-300 font-semibold tracking-wide mr-2 uppercase text-sm">Pełna obsługa</span>
-              <br className="md:hidden" />
-              Wszystko robimy my - od zakupu w USA, przez naprawę i rejestrację. Auto gotowe do jazdy od pierwszego dnia!
-            </p>
-          ) : (
-            <p className="text-lg md:text-xl text-slate-300 font-light leading-relaxed">
-              <span className="text-concept-blue font-semibold tracking-wide mr-2 uppercase text-sm">Niższa cena</span>
-              <br className="md:hidden" />
-              Zajmujemy się zakupem, transportem i odprawą celną. Ty sam decydujesz o naprawie i rejestracji - pełna kontrola kosztów.
-            </p>
-          )}
+        <div className="surface mx-auto mt-16 flex max-w-4xl flex-col items-center gap-6 p-8 text-center md:flex-row md:text-left">
+          <p className="flex-1 font-light leading-relaxed text-slate-300">
+            <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-concept-red-light">{process.summaryTitle}</span>
+            {process.summary}
+          </p>
+          <button
+            type="button"
+            onClick={() => requestOffer(process.message)}
+            className="neon-cta inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-concept-red px-6 text-sm font-semibold text-white"
+          >
+            Zapytaj o tę opcję <ArrowRight size={16} aria-hidden="true" />
+          </button>
         </div>
       </div>
     </section>

@@ -1,20 +1,19 @@
 import React from 'react';
 import { Loader2 } from 'lucide-react';
+import SectionHeading from '../ui/SectionHeading';
 
 const InquiryForm = ({ isVisible, formData, handleInputChange, handleSubmit, submittingForm }) => {
   return (
-    <section id="order" className={`py-24 bg-concept-dark relative z-10 ${isVisible ? 'visible' : ''}`}>
-      <div className="absolute inset-0 bg-gradient-to-t from-transparent via-concept-red/[0.02] to-transparent pointer-events-none"></div>
+    <section id="order" className={`section-block ${isVisible ? 'visible' : ''}`}>
+      <div className="section-container">
+        <SectionHeading
+          eyebrow="Import na zamówienie"
+          title="Zamów"
+          accent="swoje auto"
+          description="Powiedz nam czego szukasz, a my znajdziemy idealne auto dla Ciebie. Importujemy marzenia, dostarczamy gotowe emocje."
+        />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 font-heading tracking-wide">
-          Zamów <span className="text-transparent bg-clip-text bg-gradient-to-r from-concept-red to-concept-blue animate-gradient-x">swoje auto</span>
-        </h2>
-        <p className="text-center text-slate-400 mb-16 text-lg font-light tracking-wide max-w-2xl mx-auto">
-          Powiedz nam czego szukasz, a my znajdziemy idealne auto dla Ciebie. Importujemy marzenia, dostarczamy gotowe emocje.
-        </p>
-
-        <div className="flex flex-col lg:flex-row gap-10 lg:gap-0 glass-panel rounded-3xl overflow-hidden border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)]">
+        <div className="inquiry-panel flex flex-col lg:flex-row gap-10 lg:gap-0 glass-panel rounded-3xl overflow-hidden border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)]">
 
           {/* Left Side: Contact Info & Storytelling */}
           <div className="lg:w-2/5 p-10 md:p-14 bg-gradient-to-br from-concept-dark/80 to-concept-dark flex flex-col justify-between relative overflow-hidden group">

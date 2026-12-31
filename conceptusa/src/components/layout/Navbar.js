@@ -1,8 +1,40 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Menu, X, ChevronRight, Phone, Facebook, Instagram } from 'lucide-react';
 import BrandLogo from '../ui/BrandLogo';
 
+const SECTION_IDS = ['home', 'about', 'process', 'portfolio', 'order', 'contact'];
+
 const Navbar = ({ isScrolled, isMenuOpen, setIsMenuOpen, scrollToSection }) => {
+  const [activeSection, setActiveSection] = useState('home');
+  const progressRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => {
+        if (entry.isIntersecting) setActiveSection(entry.target.id);
+      }),
+      // A thin band in the middle of the viewport decides which section is "current".
+      { rootMargin: '-45% 0px -54% 0px' }
+    );
+    SECTION_IDS.forEach((id) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
+
+    const updateProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0;
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${progress})`;
+    };
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', updateProgress);
+    };
+  }, []);
+
   return (
     <>
       {/* Navigation */}
@@ -29,10 +61,11 @@ const Navbar = ({ isScrolled, isMenuOpen, setIsMenuOpen, scrollToSection }) => {
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className="relative px-2 py-2 text-sm font-medium tracking-wide text-slate-300 transition-colors duration-300 group hover:text-white hover:bg-transparent border-0"
+                  aria-current={activeSection === item.id ? 'true' : undefined}
+                  className={`relative px-2 py-2 text-sm font-medium tracking-wide transition-colors duration-300 group hover:text-white hover:bg-transparent border-0 ${activeSection === item.id ? 'text-white' : 'text-slate-400'}`}
                 >
                   {item.label}
-                  <span className="nav-link-glow absolute -bottom-1 left-0 h-[2px] w-0 transition-all duration-300 group-hover:w-full" />
+                  <span className={`nav-link-glow absolute -bottom-1 left-0 h-[2px] transition-all duration-300 group-hover:w-full ${activeSection === item.id ? 'w-full' : 'w-0'}`} />
                 </button>
               ))}
 
@@ -60,6 +93,7 @@ const Navbar = ({ isScrolled, isMenuOpen, setIsMenuOpen, scrollToSection }) => {
             </button>
           </div>
         </div>
+        <div ref={progressRef} className="scroll-progress" aria-hidden="true" />
       </nav>
 
       {/* Mobile Menu Overlay */}

@@ -38,7 +38,7 @@ const Hero = ({ isVisible, scrollToSection }) => {
   };
 
   return (
-    <section id="home" className={`hero-section relative isolate flex min-h-[calc(100svh-5rem)] items-center overflow-hidden bg-concept-dark ${isVisible ? 'visible' : ''}`}>
+    <section id="home" className={`hero-section relative isolate flex min-h-[calc(100svh-9.5rem)] items-center overflow-hidden bg-concept-dark ${isVisible ? 'visible' : ''}`}>
       <div
         className="hero-art"
         aria-hidden="true"
@@ -73,7 +73,7 @@ const Hero = ({ isVisible, scrollToSection }) => {
       <div className="hero-atmosphere" aria-hidden="true" />
       <div className="hero-grain" aria-hidden="true" />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-5 pb-28 pt-20 sm:px-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(300px,0.75fr)] lg:px-10">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-24 pt-14 sm:px-8 lg:px-10">
         <div className="max-w-3xl text-left">
           <div className="mb-8 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-slate-300">
             <span className="h-px w-10 bg-concept-red" />
@@ -82,7 +82,7 @@ const Hero = ({ isVisible, scrollToSection }) => {
 
           <h1 className="hero-heading mb-7 max-w-3xl text-5xl font-semibold leading-[0.98] tracking-[-0.055em] text-white sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
             Ikony z Ameryki
-            <span className="mt-3 block font-light text-slate-300">na Twoich zasadach.</span>
+            <span className="hero-heading-accent mt-3 block font-light">na Twoich zasadach.</span>
           </h1>
 
           <p className="mb-9 max-w-lg text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
@@ -107,16 +107,20 @@ const Hero = ({ isVisible, scrollToSection }) => {
             </button>
           </div>
 
-          <div className="mt-12 grid max-w-md grid-cols-2 gap-6 border-t border-white/15 pt-6 lg:mt-16">
-            <div>
-              <p className="mb-1 text-3xl font-semibold tracking-tight text-white sm:text-4xl" ref={carsCountRef}>+{carsCount}</p>
-              <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-slate-400 sm:text-xs">sprowadzonych aut</p>
+          <div className="mt-12 grid max-w-md grid-cols-3 divide-x divide-white/15 border-t border-white/15 pt-6">
+            <div className="pr-4">
+              <p className="mb-1 text-2xl font-semibold tracking-tight text-white sm:text-4xl" ref={carsCountRef}>+{carsCount}</p>
+              <p className="text-[9px] font-medium uppercase tracking-[0.08em] text-slate-400 sm:text-xs sm:tracking-[0.12em]">sprowadzonych aut</p>
             </div>
-            <div className="border-l border-white/15 pl-6">
-              <div ref={safetyCountRef} className="mb-1 flex items-center gap-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-                {safetyCount}% <ShieldCheck size={20} className="text-concept-blue-light" />
+            <div className="px-4 sm:px-6">
+              <div ref={safetyCountRef} className="mb-1 flex items-center gap-2 text-2xl font-semibold tracking-tight text-white sm:text-4xl">
+                {safetyCount}% <ShieldCheck size={20} className="shrink-0 text-concept-blue-light" />
               </div>
-              <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-slate-400 sm:text-xs">pełna dokumentacja</p>
+              <p className="text-[9px] font-medium uppercase tracking-[0.08em] text-slate-400 sm:text-xs sm:tracking-[0.12em]">pełna dokumentacja</p>
+            </div>
+            <div className="pl-4 sm:pl-6">
+              <p className="mb-1 text-2xl font-semibold tracking-tight text-white sm:text-4xl">24h</p>
+              <p className="text-[9px] font-medium uppercase tracking-[0.08em] text-slate-400 sm:text-xs sm:tracking-[0.12em]">czas odpowiedzi</p>
             </div>
           </div>
         </div>
