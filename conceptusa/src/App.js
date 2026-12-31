@@ -17,10 +17,6 @@ import Modal from './components/ui/Modal';
 import BrandStrip from './components/sections/BrandStrip';
 import BackToTop from './components/ui/BackToTop';
 
-// Use WebP for better performance (30% smaller)
-const backgroundImageWebP = '/optimized-images/background-1200w.webp';
-const backgroundImageFallback = '/background.jpg';
-
 const ConceptUSACars = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -436,7 +432,7 @@ const ConceptUSACars = () => {
       <Navbar isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} isScrolled={isScrolled} scrollToSection={scrollToSection} />
 
       <div className="pt-20">
-        <Hero isVisible={visibleSections.has('home')} scrollToSection={scrollToSection} backgroundImageFallback={backgroundImageFallback} backgroundImageWebP={backgroundImageWebP} />
+        <Hero isVisible={visibleSections.has('home')} scrollToSection={scrollToSection} />
 
         <BrandStrip />
 
